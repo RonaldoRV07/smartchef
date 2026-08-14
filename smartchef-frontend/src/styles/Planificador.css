@@ -1,0 +1,760 @@
+.planner-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.planner-content {
+  width: 100%;
+  max-width: 1400px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.planner-content h1 {
+  font-size: 2.8rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.planner-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr; 
+  gap: 30px;
+}
+
+/* ===== ESTILOS PARA TARJETAS ===== */
+.card {
+  background-color: #fff;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e0e0e0;
+}
+
+.card h2 {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+/* ===== ESTILOS PARA ENCABEZADOS DE SECCIÓN ===== */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.section-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.action-button {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.edit-button { 
+  background: #f8f9fa; 
+  color: #333;
+}
+.edit-button:hover {
+  background: #e9ecef;
+}
+
+.save-button { 
+  background: #28a745; 
+  color: white; 
+  border-color: #28a745;
+}
+.save-button:hover {
+  background: #218838;
+}
+
+.cancel-button { 
+  background: #dc3545; 
+  color: white; 
+  border-color: #dc3545;
+}
+.cancel-button:hover {
+  background: #c82333;
+}
+
+/* ===== ESTILOS PARA CALENDARIO DINÁMICO ===== */
+.calendar-section {
+  margin-bottom: 30px;
+  position: relative; 
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.calendar-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.calendar-header h2 {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #f39c12;
+  margin-bottom: 0;
+}
+
+.calendar-nav-button {
+  background: none;
+  border: none;
+  color: #f39c12;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-nav-button:hover {
+  background-color: #fff3e0;
+}
+
+.today-button {
+  padding: 5px 12px;
+  background-color: #f39c12;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.today-button:hover {
+  background-color: #e67e22;
+}
+
+.calendar-grid {
+  margin-top: 20px;
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-weight: bold;
+  color: #888;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+/* ESTILOS DE LOS DÍAS */
+.calendar-day {
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  justify-content: center;
+  height: 45px; 
+  width: 45px; 
+  margin: 0 auto;
+  font-weight: 500;
+  border: 2px solid transparent;
+  position: relative; 
+}
+
+.calendar-day.current-month {
+  color: #333;
+  background-color: #fff;
+}
+
+.calendar-day.other-month {
+  color: #ccc;
+  background-color: #f8f9fa;
+}
+
+/* --- HOY --- */
+.calendar-day.today {
+  background-color: transparent;
+  color: #f39c12;
+  font-weight: bold;
+  border: 2px solid #f39c12;
+}
+
+/* --- SELECCIONADO --- */
+.calendar-day.selected {
+  background-color: #f39c12 !important;
+  color: white !important;
+  font-weight: bold;
+  border-color: #e67e22;
+  box-shadow: 0 4px 10px rgba(243, 156, 18, 0.3);
+  transform: scale(1.05);
+}
+
+.calendar-day:hover:not(.selected) {
+  background-color: #f0f0f0;
+  transform: scale(1.05);
+}
+
+.calendar-day.other-month:hover {
+  background-color: #f8f8f8;
+}
+
+/* Indicador de evento (punto) */
+.event-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #28a745; 
+  border-radius: 50%;
+  position: absolute;
+  bottom: 5px;
+}
+
+.calendar-day.selected .event-dot {
+  background-color: #fff; 
+}
+
+/* --- Información de la fecha seleccionada --- */
+.selected-date-info {
+  margin-top: 25px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #555;
+  border-left: 4px solid #f39c12;
+  font-weight: 500;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* --- ESTILOS PARA POP-UP --- */
+.calendar-event-popup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+    border: 1px solid #e0e0e0;
+    z-index: 20;
+    animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: translate(-50%, -40%) scale(0.9); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #eee;
+    border-radius: 12px 12px 0 0;
+}
+
+.popup-date-label {
+    font-weight: bold;
+    color: #333;
+    text-transform: capitalize;
+    font-size: 1rem;
+}
+
+.close-popup-btn {
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+.close-popup-btn:hover { 
+    color: #333; 
+    background-color: #e9ecef;
+}
+
+.popup-body {
+    padding: 20px;
+}
+
+.popup-label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.popup-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    background: #fff;
+}
+.popup-input:focus {
+    border-color: #f39c12;
+    box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.1);
+}
+
+.popup-footer {
+    padding: 15px;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    border-top: 1px solid #f8f9fa;
+    background-color: #fff;
+    border-radius: 0 0 12px 12px;
+}
+
+.popup-save-btn {
+    background-color: #f39c12;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background-color 0.2s;
+}
+.popup-save-btn:hover { background-color: #e67e22; }
+
+.popup-delete-btn {
+    background-color: #fff0f0;
+    border: 1px solid #ffcdd2;
+    color: #e74c3c;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.popup-delete-btn:hover { 
+    background-color: #ffebee; 
+    border-color: #e57373;
+}
+
+.event-tooltip {
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #333;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  z-index: 15;
+  pointer-events: none;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.event-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 5px;
+  border-style: solid;
+  border-color: #333 transparent transparent transparent;
+}
+
+/* ===== ESTILOS PARA PLAN DE COMIDAS ===== */
+.meal-plan-section {
+  margin-bottom: 30px;
+  margin-top: 30px; 
+}
+
+.meal-plan-table-container {
+  overflow-x: auto; 
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.meal-plan-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0;
+}
+
+.meal-plan-table th, .meal-plan-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.meal-plan-table th {
+  background-color: #f9f9f9;
+  font-weight: bold;
+  color: #555;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  border-bottom: 2px solid #f39c12;
+}
+
+.meal-plan-table td {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.meal-plan-table td:first-child {
+  font-weight: bold;
+  color: #333;
+  background-color: #fafafa;
+}
+
+.meal-plan-table tbody tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.meal-plan-table tbody tr:hover {
+  background-color: #fff3e0;
+}
+
+.day-cell {
+  font-weight: bold;
+  color: #333;
+  min-width: 100px;
+}
+
+.meal-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+
+.meal-input:focus {
+  outline: none;
+  border-color: #f39c12;
+  box-shadow: 0 0 0 2px rgba(243, 156, 18, 0.1);
+}
+
+/* ===== ESTILOS PARA LISTA DE COMPRAS ===== */
+.shopping-list-section {
+  position: sticky;
+  top: 100px;
+  height: fit-content;
+}
+
+.add-item-section {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px dashed #ddd;
+}
+
+.add-item-section h3 {
+  margin: 0 0 10px 0;
+  font-size: 1rem;
+  color: #333;
+}
+
+.add-item-form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.category-select, .item-input {
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  flex: 1;
+  min-width: 120px;
+  background: #fff;
+  font-size: 0.9rem;
+}
+
+.category-select:focus, .item-input:focus {
+  outline: none;
+  border-color: #f39c12;
+}
+
+.add-button {
+  padding: 0.5rem 1rem;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.add-button:hover {
+  background: #0056b3;
+}
+
+.shopping-list-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.export-button {
+  background-color: #ffb82066;
+  color: #333;
+  border: 1px solid #ffb820;
+}
+.export-button:hover {
+  background-color: #ffb82099;
+}
+
+.print-button {
+  background-color: #ffb820cc;
+  color: #fff;
+  border: none;
+}
+.print-button:hover {
+  background-color: #f39c12;
+}
+
+.shopping-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.category-group h3 {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #f39c12;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed #eee;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 5px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.checkbox-item:hover {
+  background-color: #f8f9fa;
+}
+
+.checkbox-item.new-item {
+  background: #e8f5e8;
+  padding: 0.5rem;
+  border-radius: 4px;
+  border-left: 3px solid #28a745;
+}
+
+.checkbox-item input[type="checkbox"] {
+  cursor: pointer;
+  transform: scale(1.1);
+}
+
+.checkbox-item label {
+  font-size: 0.95rem;
+  color: #555;
+  cursor: pointer;
+  flex: 1;
+}
+
+.checkbox-item input[type="checkbox"]:checked + label {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.delete-item-button {
+  background: none;
+  border: none;
+  color: #dc3545;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 3px;
+  opacity: 0.7;
+  transition: all 0.2s;
+}
+
+.delete-item-button:hover {
+  background: #f8d7da;
+  opacity: 1;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1024px) {
+  .planner-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .shopping-list-section {
+    position: static;
+  }
+  
+  .planner-content h1 {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .planner-content {
+    padding: 0 15px;
+  }
+  
+  .card {
+    padding: 20px;
+  }
+  
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .section-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  
+  .add-item-form {
+    flex-direction: column;
+  }
+  
+  .category-select, .item-input {
+    min-width: auto;
+  }
+  
+  .calendar-day {
+    height: 40px; 
+    width: 40px; 
+    font-size: 0.9rem;
+  }
+  
+  .meal-plan-table th, 
+  .meal-plan-table td {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .planner-content h1 {
+    font-size: 1.8rem;
+  }
+  
+  .calendar-title {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .calendar-day {
+    height: 35px;
+    width: 35px;
+    font-size: 0.8rem;
+    padding: 5px;
+  }
+  
+  .shopping-list-actions {
+    flex-direction: column;
+  }
+}
+
+.export-button {
+    background-color: #e0f7fa;
+    color: #006064;
+    border: 1px solid #b2ebf2;
+}
+.export-button:hover {
+    background-color: #b2ebf2;
+}
+
+/* Marca de agua para la exportación */
+.watermark-export {
+    text-align: right;
+    font-size: 0.7rem;
+    color: #aaa;
+    margin-top: 5px;
+    padding-right: 10px;
+    font-style: italic;
+    background-color: white; 
+}
+
+.meal-plan-table-container {
+    background-color: white;
+    padding: 10px;
+}
+
+.shopping-list-section .export-button {
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Contenedor para exportación limpia */
+.shopping-list-container {
+    background-color: #fff;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* --- ESTILO VERDE PARA ITEMS MARCADOS --- */
+.checkbox-item.checked-item {
+    background-color: #e8f5e8; /* Fondo verde claro */
+    border-left: 3px solid #28a745; /* Barra verde */
+}
+
+.checkbox-item.checked-item label {
+    text-decoration: line-through;
+    color: #888; /* Texto gris tachado */
+}

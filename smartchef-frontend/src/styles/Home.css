@@ -1,0 +1,220 @@
+.home-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  position: relative; /* Necesario para el contexto de los fixed */
+}
+
+/* --- Estilos del Contenido Principal --- */
+.home-content {
+  flex: 1; 
+  width: 100%;
+  max-width: 1400px; 
+  margin: 0 auto; 
+  padding: 0 20px 40px 20px; 
+  /* Aseguramos que el contenido esté por encima del fondo pero debajo de modales si los hubiera */
+  z-index: 1; 
+}
+
+/* --- ANUNCIOS LATERALES (200x500 px) --- */
+.ad-sidebar {
+  position: fixed;
+  top: 50%; /* Centrados verticalmente */
+  transform: translateY(-50%);
+  /* --- NUEVAS DIMENSIONES --- */
+  width: 150px;
+  height: 500px;
+  z-index: 10; /* Por encima del fondo, pero cuidado con los modales */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ad-sidebar img {
+  width: 100%;
+  height: 100%;
+  /* CAMBIO AQUÍ: 'contain' para ver todo, o 'fill' para estirar */
+  object-fit: contain; 
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  background-color: #fff; /* Fondo blanco por si la imagen no llena todo */
+}
+
+.ad-left {
+  left: 20px; /* Margen izquierdo */
+}
+
+.ad-right {
+  right: 20px; /* Margen derecho */
+}
+
+/* Ocultar anuncios si la pantalla es muy estrecha */
+/* Ajustado a 1700px porque los anuncios ahora son más anchos y podrían tapar el contenido */
+@media (max-width: 1700px) {
+  .ad-sidebar {
+    display: none;
+  }
+}
+
+/* --- Sección Hero --- */
+.hero-section {
+  padding: 80px 20px;
+  margin-top: 0; 
+  border-radius: 0 0 20px 20px; 
+  overflow: hidden;
+  background-size: cover;
+  background-position: center center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5); 
+  z-index: 1;
+}
+
+.hero-section h1, .hero-section p {
+    position: relative;
+    z-index: 2;
+    color: #ffffff; 
+}
+
+.hero-section h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 16px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.hero-section p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  line-height: 1.6;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* --- Título de Sección General (Características) --- */
+.home-content .section-title { 
+  font-size: 3.2rem;  
+  font-weight: bold;
+  color: #FFB820;      
+  margin: 70px auto 50px auto; 
+  text-align: center;
+  display: block; 
+  width: fit-content; 
+  max-width: 100%; 
+}
+
+/* --- Grid de Características --- */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  width: 100%;
+  margin-bottom: 40px; 
+}
+
+.feature-item {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+}
+
+.feature-item h3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.feature-item p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #666;
+  max-width: 300px;
+}
+
+/* --- Estilos para la sección "¿Quiénes Somos?" --- */
+.about-us-section {
+  text-align: center;
+  margin-top: 60px;
+  padding: 60px 20px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+}
+
+.about-us-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6); 
+  z-index: 1;
+}
+
+.about-us-section > * {
+  position: relative;
+  z-index: 2; 
+}
+
+/* Título específico para "¿Quiénes Somos?" */
+.about-us-title {
+  font-size: 3.2rem !important; 
+  color: #FFB820 !important; 
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+  margin-top: 0;
+  margin-bottom: 30px;
+}
+
+.about-us-intro {
+  max-width: 800px;
+  margin: 0 auto 50px auto;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #f0f0f0; 
+}
+
+.about-us-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.about-us-card {
+  background-color: rgba(255, 255, 255, 0.08); 
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  backdrop-filter: blur(5px); 
+}
+
+.about-us-card h3 {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #FFB820; 
+  margin-bottom: 15px;
+}
+
+.about-us-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #e0e0e0; 
+}

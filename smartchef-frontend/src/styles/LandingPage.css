@@ -1,0 +1,237 @@
+/* Estilos para el contenedor principal */
+.landing-container {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  color: #333;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* El contenido principal */
+.landing-main {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px 40px 20px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* --- TÍTULO DE SECCIÓN (SOLUCIÓN) --- */
+/* Usamos un selector más específico para ganar prioridad */
+.landing-main .section-title {
+  font-size: 3rem !important;      /* Tamaño grande forzado */
+  font-weight: 900 !important;     /* Extra negrita */
+  color: #222 !important;          /* Color negro suave */
+  
+  margin-top: 60px;
+  margin-bottom: 50px;
+  
+  /* Centrado obligatorio */
+  text-align: center !important;
+  width: 100% !important;          /* Ocupar todo el ancho disponible */
+  display: block !important;       /* Comportamiento de bloque */
+  
+  /* Sombra de texto sutil para destacar */
+  text-shadow: 0px 2px 2px rgba(0,0,0,0.05);
+  line-height: 1.2;
+}
+
+/* --- SECCIÓN HERO --- */
+.hero-section {
+  width: 100%;
+  padding: 60px 20px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+  border-radius: 20px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 500px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15); /* Sombra para resaltar el hero */
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.hero-section h1, .hero-section p, .hero-section .hero-buttons {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-section h1 {
+  font-size: 4rem; /* Hero más grande */
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 20px;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.hero-section p {
+  font-size: 1.3rem;
+  max-width: 700px;
+  margin: 0 auto 30px;
+  line-height: 1.6;
+  color: #f0f0f0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* --- BOTONES --- */
+.btn {
+  padding: 15px 35px;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary {
+  background-color: #f39c12;
+  color: white;
+}
+.btn-primary:hover {
+  background-color: #e67e22;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(243, 156, 18, 0.4);
+}
+
+.btn-secondary {
+  background-color: white;
+  color: #333;
+}
+.btn-secondary:hover {
+  background-color: #f8f9fa;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* --- CARACTERÍSTICAS (FEATURES) --- */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  width: 100%;
+  margin-bottom: 60px;
+}
+
+.feature-item {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 20px;
+  padding: 40px 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  transition: transform 0.3s ease;
+}
+.feature-item:hover {
+  transform: translateY(-10px);
+}
+
+.feature-item h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+.feature-item p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #666;
+}
+
+/* --- AUTH WRAPPER --- */
+.auth-wrapper {
+  width: 100vw;
+  padding: 80px 20px;
+  margin-top: 40px;
+  background: linear-gradient(to bottom, #fff8e1, #fff); /* Degradado sutil naranja */
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  display: flex;
+  justify-content: center;
+}
+
+.auth-section {
+  width: 100%;
+  max-width: 450px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+  border: 1px solid #eee;
+}
+
+.auth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  background-color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  gap: 12px;
+}
+.auth-btn:hover { border-color: #bbb; background-color: #f9f9f9; }
+
+.auth-btn.email { background-color: #f39c12; color: white; border: none; }
+.auth-btn.email:hover { background-color: #e67e22; }
+
+.auth-btn.facebook { background-color: #1877F2; color: white; border: none; }
+.auth-btn.facebook:hover { background-color: #166fe5; }
+
+.social-icon { width: 24px; height: 24px; }
+.social-logins { display: flex; gap: 15px; }
+.social-logins .auth-btn { flex: 1; }
+
+.separator {
+  display: flex; align-items: center; text-align: center; color: #888; margin: 20px 0; font-size: 0.9rem;
+}
+.separator .line { flex-grow: 1; border-bottom: 1px solid #ddd; }
+.separator span { padding: 0 15px; }
+
+.guest-link {
+  color: #555; text-decoration: none; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 15px; transition: color 0.2s;
+}
+.guest-link:hover { color: #f39c12; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero-section h1 { font-size: 2.5rem; }
+  .landing-main .section-title { font-size: 2rem !important; }
+  .features-grid { grid-template-columns: 1fr; }
+  .auth-wrapper { padding: 40px 20px; }
+}

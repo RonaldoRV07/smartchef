@@ -1,0 +1,191 @@
+/* Wrapper to help position absolute elements like pop-ups */
+.header-wrapper {
+  position: relative; /* Needed for absolute positioning of children */
+}
+
+/* Main header bar styles */
+.main-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 40px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: sticky; /* Makes the header stick to the top */
+  top: 0;
+  z-index: 100; /* Ensures header stays above other content */
+}
+
+/* Logo styles */
+.header-logo {
+  height: 65px; /* Adjusted size */
+  width: auto;
+}
+
+/* Navigation links container */
+.main-nav {
+  display: flex;
+  gap: 35px; /* Space between nav links */
+}
+
+/* Individual navigation link styles */
+.nav-link {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #555; /* Default color */
+  text-decoration: none;
+  padding-bottom: 5px;
+  border-bottom: 2px solid transparent; /* Underline effect preparation */
+  transition: all 0.3s ease;
+}
+
+/* Hover effect for nav links */
+.nav-link:hover {
+  color: #000; /* Darker color on hover */
+}
+
+/* Active state for nav links (added automatically by NavLink) */
+.nav-link.active {
+  color: #f39c12; /* Orange color when active */
+  border-bottom-color: #f39c12; /* Orange underline when active */
+}
+
+/* Container for action buttons (notifications, profile) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Reduced gap for better spacing with user name */
+}
+
+/* Base styles for icon buttons/links */
+.icon-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #555; /* Default icon color */
+  transition: color 0.2s ease, background-color 0.2s ease;
+  padding: 8px; /* Clickable area */
+  display: flex; /* Ensures proper alignment */
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px; /* Slight rounding */
+  text-decoration: none; /* Removes underline if it's a NavLink */
+}
+
+/* Hover effect for icon buttons */
+.icon-button:hover {
+  color: #000; /* Darker icon on hover */
+  background-color: #f0f0f0; /* Light background on hover */
+}
+
+/* Active state specifically for the profile icon NavLink */
+.header-actions > a.icon-button.active {
+  color: #FFB820; /* Orange color for the active profile icon */
+}
+
+/* --- NUEVA REGLA --- */
+/* Active state specifically for the notification button */
+.header-actions > button.icon-button.active {
+  color: #FFB820; /* Orange color for the active notification icon */
+  background-color: #fff9e6; /* Optional: light orange background */
+}
+
+/* Optional: Target the SVG directly if color isn't applying */
+.header-actions > a.icon-button.active svg {
+  color: #FFB820;
+  stroke: #FFB820; /* Ensures stroke color also changes */
+}
+/* Optional: Target the SVG directly for the notification button */
+.header-actions > button.icon-button.active svg {
+  color: #FFB820;
+  stroke: #FFB820; /* Ensures stroke color also changes */
+}
+
+/* Logout button specific styles */
+.logout-button {
+  color: #e74c3c !important; /* Red color for logout */
+}
+
+.logout-button:hover {
+  color: #c0392b !important; /* Darker red on hover */
+  background-color: #ffebee !important; /* Light red background on hover */
+}
+
+/* --- NUEVOS ESTILOS PARA EL PERFIL DE USUARIO --- */
+.user-profile-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 25px;
+  text-decoration: none;
+  color: #555;
+  transition: all 0.3s ease;
+  border: 1px solid #e0e0e0;
+  background-color: #f8f9fa;
+  font-weight: 500;
+}
+
+.user-profile-link:hover {
+  background-color: #e9ecef;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  color: #000;
+  border-color: #d0d0d0;
+}
+
+.user-profile-link.active {
+  color: #f39c12;
+  border-color: #f39c12;
+  background-color: #fff9e6;
+}
+
+.user-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.user-name {
+  font-weight: 500;
+  font-size: 14px;
+  color: inherit;
+  white-space: nowrap;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .main-nav {
+    display: none; /* Hide navigation on mobile */
+  }
+  
+  .main-header {
+    padding: 10px 20px;
+  }
+  
+  .header-actions {
+    gap: 12px;
+  }
+  
+  /* En móviles, ocultar el nombre del usuario */
+  .user-name {
+    display: none;
+  }
+  
+  .user-profile-link {
+    padding: 8px;
+    border-radius: 4px;
+  }
+}
+
+/* Para pantallas muy pequeñas */
+@media (max-width: 480px) {
+  .header-actions {
+    gap: 8px;
+  }
+  
+  .user-profile-link {
+    padding: 6px;
+  }
+}

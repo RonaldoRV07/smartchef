@@ -1,0 +1,125 @@
+/* Contenedor Principal del Popup */
+.notifications-popup {
+  position: absolute; 
+  top: 60px; /* Ajustado para que quede justo debajo del header */
+  right: 20px; /* Un poco de margen derecho */
+  width: 320px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e0e0e0;
+  z-index: 1000; /* Alto z-index para estar sobre todo */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Para que los bordes redondeados se respeten */
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Header de Notificaciones */
+.notifications-header {
+  padding: 15px;
+  border-bottom: 1px solid #f0f0f0;
+  background-color: #fff;
+}
+
+.notifications-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #333;
+}
+
+/* Contenedor con Scroll */
+.notifications-list-container {
+  max-height: 400px; /* Altura máxima antes de hacer scroll */
+  overflow-y: auto;
+}
+
+.notifications-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* --- ITEM DE NOTIFICACIÓN --- */
+.notification-item {
+  display: flex;
+  align-items: flex-start; /* Alinear icono y texto arriba */
+  gap: 12px;
+  padding: 15px;
+  border-bottom: 1px solid #f5f5f5;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  background-color: #fff;
+}
+
+.notification-item:last-child {
+  border-bottom: none;
+}
+
+.notification-item:hover {
+  background-color: #f9f9f9;
+}
+
+/* Estilo para Notificaciones NO LEÍDAS */
+.notification-item.unread {
+  background-color: #fff9e6; /* Fondo naranja muy suave */
+}
+
+.notification-item.unread:hover {
+  background-color: #fff4cc;
+}
+
+/* Icono (Corazón o Mensaje) */
+.notif-icon {
+  margin-top: 3px; /* Ajuste fino para alinear con el texto */
+  flex-shrink: 0; /* Evita que el icono se aplaste */
+}
+
+/* Contenido de Texto */
+.notif-content {
+  flex: 1;
+}
+
+.notif-content p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #444;
+  line-height: 1.4;
+}
+
+/* Nombre del usuario en negrita */
+.notif-user {
+  font-weight: 700;
+  color: #222;
+}
+
+/* Tiempo (Hace X min) */
+.notification-timestamp {
+  display: block;
+  font-size: 0.75rem;
+  color: #999;
+  margin-top: 5px;
+}
+
+/* Estados de Carga y Vacío */
+.notif-loading {
+  padding: 20px;
+  text-align: center;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.no-notifications {
+  padding: 30px 20px;
+  text-align: center;
+  color: #888;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Animación de aparición */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

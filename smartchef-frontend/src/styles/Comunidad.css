@@ -1,0 +1,648 @@
+.community-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f0f2f5;
+}
+
+.community-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* Estilo común para las tarjetas (Cards) */
+.card {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+.card:last-child {
+  margin-bottom: 0;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr; 
+  gap: 20px;
+}
+
+.main-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* =========================================
+   2. PUBLICACIONES DESTACADAS
+   ========================================= */
+.featured-posts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.featured-post {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  height: 200px;
+  background-color: #fff; /* Fallback */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efecto Hover (Interactividad) */
+.featured-post.clickable-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Estilo para posts CON imagen */
+.post-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.featured-post:hover .post-image {
+  transform: scale(1.05);
+}
+
+.dynamic-featured {
+  background-color: #FFF3E0;
+  border: 1px solid #ffe0b2;
+}
+
+.featured-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #ffe0b2 0%, #ffcc80 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.featured-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #E65100;
+  line-height: 1.4;
+  text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+  /* Limitar texto */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Overlay común */
+.post-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 15px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+}
+.post-overlay h3 {
+  font-size: 1rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #f6f3f3;
+}
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+.post-badge {
+  background-color: #ff9500;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.75rem;
+}
+.post-author {
+  color: #f6f3f3;
+  font-weight: 500;
+}
+
+/* =========================================
+   3. FEED PRINCIPAL
+   ========================================= */
+.feed-tabs {
+  display: flex;
+  gap: 30px;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 20px;
+}
+.feed-tab {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #666;
+  padding-bottom: 10px;
+  cursor: pointer;
+  position: relative;
+  border-bottom: 3px solid transparent;
+}
+.feed-tab.active {
+  color: #ff9500;
+  border-bottom-color: #ff9500;
+}
+
+.feed-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Composer Trigger (Input falso) */
+.post-composer-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border: 1px solid #e0e0e0;
+  margin-bottom: 20px;
+}
+.post-composer-trigger:hover {
+  background-color: #f9f9f9;
+}
+.composer-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+}
+.composer-fake-input {
+  flex: 1;
+  background-color: #f0f2f5;
+  padding: 10px 15px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  color: #666;
+}
+.composer-fake-input:hover {
+  background-color: #e4e6eb;
+}
+
+/* =========================================
+   4. ESTILOS DEL POST (Feed Post)
+   ========================================= */
+.feed-post {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 15px;
+  background-color: #fff;
+}
+
+/* --- Header del Post  --- */
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.post-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+}
+
+/* Contenedor de info */
+.post-info-column {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.post-author-top-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.post-author-fullname {
+  font-weight: 700;
+  color: #0f1419;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.post-author-username {
+  color: #536471;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.post-section-badge {
+  background-color: #fff3cd;
+  color: #856404;
+  font-size: 0.65rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+  border: 1px solid #ffeeba;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  align-self: center;
+}
+
+.post-time-ago {
+  color: #888;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+/* Cuerpo del post */
+.post-body {
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #333;
+}
+
+/* Imágenes DENTRO del post */
+.post-image-container {
+  margin-top: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #eee;
+}
+
+.post-content-image {
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  object-fit: cover;
+  display: block;
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.post-tag {
+  background-color: #fff9e6;
+  color: #ff9500;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.post-footer {
+  display: flex;
+  gap: 20px;
+  padding-top: 10px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.post-action {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+  color: #666;
+}
+.post-action:hover { color: #000; }
+.post-action.liked {
+    color: #FFB820;
+}
+
+/* =========================================
+   5. MENÚS DESPLEGABLES
+   ========================================= */
+.post-options-container, .comment-options-container {
+  position: relative;
+}
+
+.post-options-btn, .comment-options-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #666;
+  padding: 5px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.post-options-btn:hover, .comment-options-btn:hover {
+  background-color: #e0f7fa;
+  color: #000;
+}
+
+.post-options-dropdown, .comment-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  border: 1px solid #f0f0f0;
+  width: 120px;
+  z-index: 10;
+  overflow: hidden;
+  animation: fadeIn 0.2s ease;
+}
+
+.dropdown-item, .comment-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #333;
+}
+.dropdown-item:hover, .comment-dropdown button:hover { background-color: #f5f5f5; }
+.dropdown-item.delete, .comment-dropdown button.delete { color: #d32f2f; }
+.dropdown-item.delete:hover, .comment-dropdown button.delete:hover { background-color: #ffebee; }
+
+/* =========================================
+   6. MODO EDICIÓN (Post Principal)
+   ========================================= */
+.edit-mode-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeIn 0.2s ease;
+}
+.edit-post-textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px;
+  border: 1px solid #ff9500;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  background-color: #fffaf0;
+  color: #333;
+  resize: vertical;
+}
+.edit-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.cancel-edit-btn, .save-edit-btn {
+  display: flex; align-items: center; gap: 5px;
+  padding: 6px 12px; border-radius: 20px;
+  font-size: 0.85rem; font-weight: 600;
+  cursor: pointer; border: none;
+}
+.cancel-edit-btn { background-color: #f0f2f5; color: #666; }
+.save-edit-btn { background-color: #ff9500; color: white; }
+
+/* =========================================
+   7. SECCIÓN DE COMENTARIOS
+   ========================================= */
+.comments-section {
+  background-color: #fcfcfc;
+  border-top: 1px solid #f0f0f0;
+  padding: 15px;
+  animation: fadeIn 0.2s ease;
+  margin-top: 10px;
+  border-radius: 0 0 8px 8px;
+}
+
+.comment-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+.comment-avatar-small { width: 30px; height: 30px; border-radius: 50%; }
+.comment-input {
+  flex: 1;
+  border: 1px solid #e0e0e0;
+  border-radius: 20px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  outline: none;
+  background-color: #fff;
+}
+.comment-input:focus { border-color: #ff9500; }
+.send-comment-btn { background: none; border: none; color: #ff9500; cursor: pointer; display: flex; }
+
+.comments-list {
+  display: flex; flex-direction: column; gap: 10px;
+  max-height: 300px; overflow-y: auto;
+}
+
+.comment-item {
+  background-color: #f8f9fa;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.comment-header-row {
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.comment-info-left { display: flex; align-items: baseline; gap: 8px; }
+.comment-username { font-weight: 700; font-size: 0.85rem; color: #333; }
+.comment-time { font-size: 0.75rem; color: #888; }
+.comment-text-content { font-size: 0.9rem; color: #444; line-height: 1.4; word-break: break-word; }
+.no-comments { font-size: 0.85rem; color: #999; font-style: italic; text-align: center; }
+
+/* Edición de Comentario (Input In-Line) */
+.comment-edit-mode { display: flex; gap: 5px; align-items: center; }
+.comment-edit-input { flex: 1; border: 1px solid #ff9500; border-radius: 4px; padding: 4px 8px; font-size: 0.9rem; background-color: #fff; }
+.comment-edit-actions button { background: none; border: none; cursor: pointer; padding: 4px; border-radius: 4px; }
+.comment-cancel-btn { color: #666; }
+.comment-save-btn { color: #4CAF50; }
+
+/* =========================================
+   8. BARRA LATERAL DERECHA
+   ========================================= */
+.sidebar-right {
+  display: flex; flex-direction: column; gap: 20px;
+  position: sticky; top: 100px; align-self: start;
+}
+.challenge-card { background-color: #fff9e6; padding: 15px; border-radius: 8px; margin-bottom: 10px; }
+.challenge-card h3 { font-size: 1rem; font-weight: bold; color: #e67e22; margin-bottom: 5px; }
+.challenge-card p { font-size: 0.9rem; color: #666; line-height: 1.4; }
+
+.trending-list, .ranking-list, .popular-recipes-list { list-style: none; padding: 0; margin: 0; }
+.trending-list li { padding: 8px 0; font-size: 0.9rem; color: #555; border-bottom: 1px solid #f0f0f0; }
+.trending-list li:last-child { border-bottom: none; }
+
+.ranking-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+.ranking-position { font-size: 1.1rem; font-weight: bold; color: #ff9500; width: 20px; text-align: center; }
+.ranking-avatar { width: 35px; height: 35px; border-radius: 50%; }
+.ranking-info { display: flex; flex-direction: column; }
+.ranking-name { font-size: 0.9rem; font-weight: 500; }
+.ranking-points { font-size: 0.8rem; color: #888; }
+
+.popular-recipe-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+.popular-recipe-item .recipe-info h3 { font-size: 0.9rem; font-weight: 500; margin-bottom: 3px; }
+.popular-recipe-item .recipe-info p { font-size: 0.8rem; color: #888; margin: 0; }
+.recipe-arrow { background: none; border: none; font-size: 1.2rem; color: #ff9500; cursor: pointer; }
+
+/* =========================================
+   9. VENTANA MODAL (CREAR POST)
+   ========================================= */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1000; backdrop-filter: blur(2px);
+}
+
+.modal-container {
+  background-color: #fff; width: 100%; max-width: 500px;
+  border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  display: flex; flex-direction: column; animation: slideUp 0.3s ease-out;
+}
+
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 15px 20px; border-bottom: 1px solid #e0e0e0;
+}
+.modal-header h3 { margin: 0; font-size: 1.2rem; font-weight: bold; color: #333; }
+.close-modal-btn { background: none; border: none; cursor: pointer; color: #666; padding: 5px; border-radius: 50%; }
+.close-modal-btn:hover { background-color: #f0f2f5; color: #333; }
+
+.modal-body { padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+.user-preview { display: flex; align-items: center; gap: 10px; }
+.modal-avatar { width: 40px; height: 40px; border-radius: 50%; }
+.modal-username { font-weight: 600; font-size: 0.95rem; }
+
+.modal-textarea {
+  width: 100%; min-height: 120px; border: none; resize: none;
+  font-family: inherit; font-size: 1.1rem; outline: none; color: #333; background: #fff;
+}
+
+/* --- FILA DE OPCIONES EN MODAL (Sección + Hashtags) --- */
+.modal-options-row {
+  display: flex;
+  align-items: flex-end; 
+  gap: 15px;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 15px;
+}
+
+.section-select-container {
+  display: flex; flex-direction: column; gap: 5px;
+}
+
+.section-label {
+  font-size: 0.7rem; font-weight: 700; color: #888; letter-spacing: 0.5px;
+}
+
+/* Select Estilizado Naranja */
+.section-select {
+  appearance: none;
+  background-color: #fff9e6;
+  border: 1px solid #FFB820;
+  color: #e67e22;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  outline: none;
+  min-width: 100px;
+  transition: all 0.2s;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFB820%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right .7em top 50%;
+  background-size: .65em auto;
+  padding-right: 1.5em;
+}
+.section-select:hover { background-color: #fff4cc; }
+
+.modal-hashtags {
+  flex: 1;
+  border-top: none;
+  padding-top: 0;
+}
+.hashtags-input {
+  width: 100%; border: none; padding: 8px 0; font-size: 0.9rem;
+  color: #1E88E5; outline: none; background: #fff; border: 3px solid #ffb81f;
+}
+.hashtags-input::placeholder { color: #aaa; }
+
+.modal-footer {
+  padding: 15px 20px; border-top: 1px solid #e0e0e0;
+  display: flex; 
+  justify-content: space-between; /* Icono Izq - Botón Der */
+  align-items: center;
+}
+
+/* Contenedor para el icono de subir imagen */
+.image-upload-container {
+  display: flex;
+  align-items: center;
+}
+
+.modal-submit-btn {
+  background-color: #ff9500; color: white; border: none;
+  padding: 8px 24px; border-radius: 20px; font-weight: 600;
+  cursor: pointer; transition: background 0.2s; 
+  /* Eliminamos margin-left: auto porque justify-content ya lo hace */
+}
+.modal-submit-btn:hover { background-color: #e68600; }
+.modal-submit-btn:disabled { background-color: #ffd499; cursor: not-allowed; }
+
+/* =========================================
+   10. LIGHTBOX / VISTA DETALLADA
+   ========================================= */
+.post-view-container .modal-body {
+  padding: 0; 
+  max-height: 80vh; 
+  overflow-y: auto;
+}
+
+.modal-post-view {
+  border: none; 
+  box-shadow: none;
+  padding: 20px;
+  margin-bottom: 0;
+}
+
+/* Animaciones */
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Media Queries */
+@media (max-width: 480px) {
+  .post-author-info-row { flex-direction: column; gap: 0; }
+  .post-meta-separator { display: none; }
+  .content-grid { grid-template-columns: 1fr; }
+  .sidebar-right { display: none; }
+  .modal-options-row { flex-direction: column; align-items: flex-start; }
+}

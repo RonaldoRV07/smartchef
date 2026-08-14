@@ -1,0 +1,300 @@
+/* =========================================
+   LAYOUT PRINCIPAL
+   ========================================= */
+.recipes-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  position: relative; /* Contexto base */
+}
+
+/* Contenedor que envuelve todo (Anuncios + Columna Central) */
+.recipes-page .recipes-content {
+  width: 100%;
+  /* Eliminamos el flex row anterior para que no interfiera con el fixed */
+  display: block; 
+  position: relative;
+}
+
+/* =========================================
+   COLUMNA CENTRAL DE CONTENIDO
+   ========================================= */
+/* Esta clase actúa como tu '.home-content' */
+.recipes-page .recipes-center-column {
+  width: 100%;
+  max-width: 1000px; /* Ancho máximo para el contenido de recetas */
+  margin: 30px auto; /* Centrado horizontalmente */
+  padding: 0 20px 40px 20px;
+  position: relative;
+  z-index: 1; 
+}
+
+/* =========================================
+   ANUNCIOS LATERALES (Estilo Home.css)
+   ========================================= */
+.recipes-page .ad-sidebar {
+  position: fixed; /* Fijos en la pantalla */
+  top: 50%;        /* Centrados verticalmente */
+  transform: translateY(-50%);
+  
+  /* Dimensiones fijas */
+  width: 150px;
+  height: 500px;
+  
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.recipes-page .ad-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  background-color: #fff;
+}
+
+.recipes-page .ad-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Ajuste para ver todo el banner */
+  display: block;
+}
+
+/* Posicionamiento específico (izq/der) */
+.recipes-page .left-ad {
+  left: 30px; /* Separación del borde izquierdo */
+}
+
+.recipes-page .right-ad {
+  right: 30px; /* Separación del borde derecho */
+}
+
+/* OCULTAR ANUNCIOS EN PANTALLAS MEDIANAS/PEQUEÑAS */
+/* Si la pantalla es menor a 1700px, ocultamos los anuncios para que no tapen el contenido */
+@media (max-width: 1700px) {
+  .recipes-page .ad-sidebar {
+    display: none;
+  }
+}
+
+/* =========================================
+   ESTILOS INTERNOS (Búsqueda, Filtros, Tarjetas)
+   ========================================= */
+
+/* --- BÚSQUEDA --- */
+.recipes-page .search-section {
+  margin-bottom: 30px;
+}
+
+.recipes-page .search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.recipes-page .search-input {
+  width: 100%;
+  padding: 18px 20px;
+  border: 2px solid #ffb82080;
+  border-radius: 15px;
+  font-size: 1rem;
+  background-color: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  padding-right: 60px;
+}
+.recipes-page .search-input:focus {
+  outline: none;
+  border-color: #f39c12;
+}
+
+.recipes-page .search-button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #f39c12;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.recipes-page .search-button:hover {
+  background-color: #e67e22;
+}
+.recipes-page .search-button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* --- FILTROS --- */
+.recipes-page .filters-section {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap; 
+  align-items: flex-end;
+}
+
+.recipes-page .filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.recipes-page .filter-group label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #555;
+  text-align: left;
+}
+
+.recipes-page .filter-group select {
+  padding: 10px 30px 10px 15px;
+  background-color: #ffb820d9;
+  border: 1px solid #ffb820;
+  border-radius: 8px;
+  color: #333;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 0.95rem;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+}
+.recipes-page .filter-group select:hover {
+  background-color: #f39c12;
+}
+
+.recipes-page .filter-button.clear {
+  padding: 10px 20px;
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  color: #333;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  height: 44px;
+}
+.recipes-page .filter-button.clear:hover {
+  background-color: #e0e0e0;
+}
+
+/* --- RESULTADOS --- */
+.recipes-page .results-section {
+  min-height: 300px;
+}
+.recipes-page .results-count {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #555;
+}
+.recipes-page .results-count strong {
+  color: #f39c12;
+  font-weight: bold;
+}
+.recipes-page .error-message {
+  color: #e74c3c;
+  font-weight: 500;
+}
+
+/* --- TARJETAS (Listado) --- */
+.recipes-page .recipe-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 25px; 
+}
+
+.recipes-page .recipe-card {
+  display: flex;
+  background-color: #fff;
+  border: 2px solid #ffb820cc;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.recipes-page .recipe-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.recipes-page .recipe-image {
+  width: 220px; 
+  height: 170px; 
+  object-fit: cover; 
+}
+
+.recipes-page .recipe-info {
+  padding: 20px;
+  flex: 1;
+}
+
+.recipes-page .recipe-link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.recipes-page .recipe-title {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #333;
+  margin: 0 0 10px 0;
+}
+
+.recipes-page .recipe-description {
+  font-size: 1rem;
+  color: #666;
+  margin: 0 0 10px 0;
+}
+
+.recipes-page .recipe-meta {
+  font-size: 0.9rem;
+  color: #888;
+  margin: 0;
+}
+
+/* --- PAGINACIÓN --- */
+.recipes-page .pagination-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.recipes-page .pagination-button {
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  color: #555;
+  transition: color 0.2s;
+}
+.recipes-page .pagination-button:disabled {
+  color: #ccc;
+  cursor: not-allowed;
+}
+.recipes-page .pagination-button:not(:disabled):hover {
+  color: #000;
+}

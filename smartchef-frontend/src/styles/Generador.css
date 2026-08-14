@@ -1,0 +1,267 @@
+/* Reset general para la página */
+.generator-page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #f8f9fa;
+    overflow: hidden;
+}
+
+/* --- LAYOUT PRINCIPAL (Grid de 2 columnas) --- */
+.generator-layout-container {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    height: calc(100vh - 70px);
+    overflow: hidden;
+}
+
+/* --- BARRA LATERAL IZQUIERDA --- */
+.sidebar-left {
+    background-color: #fff;
+    border-right: 1px solid #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.02);
+}
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.sidebar-header h3 { font-size: 1.1rem; font-weight: bold; color: #333; margin: 0; }
+.sidebar-scroll-area { flex: 1; overflow-y: auto; padding: 10px; }
+.saved-list { list-style: none; padding: 0; margin: 0; }
+.saved-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 15px; border-radius: 8px; cursor: pointer;
+    transition: all 0.2s; margin-bottom: 5px; border: 1px solid transparent;
+}
+.saved-item:hover { background-color: #fff8e1; border-color: #ffe0b2; }
+.saved-title {
+    font-size: 0.9rem; color: #555; font-weight: 500; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; max-width: 180px;
+}
+.arrow-icon { color: #ffb820; opacity: 0.7; }
+.empty-sidebar { padding: 20px; text-align: center; font-size: 0.85rem; color: #999; font-style: italic; }
+
+/* --- CONTENIDO PRINCIPAL (DERECHA) --- */
+.main-content-area {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- HERO AJUSTADO (CORREGIDO) --- */
+.generator-hero {
+    min-height: 250px; 
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Capa oscura completa */
+.generator-hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); 
+    z-index: 1;
+}
+
+/* Texto sobre la capa oscura */
+.generator-hero h1, .generator-hero p {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+}
+
+.generator-hero h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.generator-hero p {
+    font-size: 1.1rem;
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.5;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+}
+
+/* Wrapper del contenido centrado */
+.content-wrapper {
+    max-width: 900px;
+    margin: 30px auto;
+    width: 100%;
+    padding: 0 30px 50px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Tarjetas estándar */
+.card { background: #fff; border-radius: 12px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #eaeaea; }
+
+/* Input Section */
+.generator-input-section h2 { font-size: 1.5rem; color: #333; margin-bottom: 5px; }
+.instructions { color: #666; margin-bottom: 15px; font-size: 0.95rem; }
+.ingredients-input {
+    width: 100%; min-height: 100px; padding: 15px; border: 4px solid #eee; border-radius: 10px;
+    font-size: 1rem; margin-bottom: 20px; font-family: inherit; resize: vertical; transition: border-color 0.2s; background: #fff;
+}
+.ingredients-input:focus { outline: none; border-color: #ffb820; }
+.generate-button {
+    background: #ffb820; color: #fff; border: none; padding: 12px 30px; border-radius: 30px;
+    font-weight: 700; font-size: 1rem; cursor: pointer; display: flex; align-items: center; gap: 10px;
+    transition: transform 0.2s, background-color 0.2s;
+}
+.generate-button:hover { background: #e6a61b; transform: translateY(-2px); }
+.generate-button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+
+/* --- RECETA GENERADA --- */
+.recipe-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+.recipe-header h2 { margin: 0; color: #2c3e50; font-size: 1.8rem; }
+
+/* Botón Guardar Tipo Instagram */
+.save-recipe-icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #333;
+    padding: 5px;
+    transition: transform 0.2s, color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.save-recipe-icon-btn:hover {
+    color: #e67e22; 
+    transform: scale(1.1);
+}
+.save-recipe-icon-btn:active {
+    transform: scale(0.95);
+}
+
+.recipe-description { font-style: italic; color: #555; margin-bottom: 25px; font-size: 1.05rem; }
+.recipe-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.recipe-columns h4 { color: #e67e22; display: flex; align-items: center; gap: 8px; font-size: 1.2rem; margin-bottom: 15px; }
+
+/* Lista Ingredientes Normal */
+.ingredients-col ul { padding-left: 10px; list-style: none; }
+.ingredients-col ul li {
+    margin-bottom: 8px;
+    padding-left: 5px;
+    border-bottom: 1px dashed #eee;
+    padding-bottom: 5px;
+    color: #444;
+    line-height: 1.6;
+}
+
+/* Lista Instrucciones con Bloques Naranjas */
+.instructions-list-styled {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.instructions-list-styled li {
+    background-color: rgba(255, 184, 32, 0.15);
+    border: 1px solid rgba(255, 184, 32, 0.3);
+    padding: 15px;
+    border-radius: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    transition: background-color 0.2s;
+}
+.instructions-list-styled li:hover {
+    background-color: rgba(255, 184, 32, 0.25);
+}
+.step-number {
+    background-color: #ffb820;
+    color: white;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: 0.85rem;
+    flex-shrink: 0; margin-top: 2px;
+}
+.step-text {
+    font-size: 0.95rem; color: #444; line-height: 1.5;
+}
+
+/* --- CONSEJOS (Diseño "Libre") --- */
+.tips-section-free { margin-top: 20px; }
+.tips-title { font-size: 1.4rem; font-weight: bold; color: #333; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+.tips-grid-free { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.tip-card-free {
+    background: transparent; border: 2px dashed #e0e0e0; border-radius: 12px; padding: 20px;
+    position: relative; transition: all 0.2s;
+}
+.tip-card-free:hover { border-color: #ffb820; background: #fffbf0; }
+.tip-icon {
+    width: 32px; height: 32px; background: #ffb820; color: white; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 10px;
+}
+.tip-card-free h3 { font-size: 1.1rem; color: #333; margin-bottom: 8px; font-weight: 700; }
+.tip-card-free p { font-size: 0.95rem; color: #666; line-height: 1.5; }
+
+/* Mensajes de Estado */
+.error-message { background-color: #ffebee; border-color: #e57373; color: #c62828; display: flex; align-items: center; gap: 10px; padding: 15px 20px; }
+.loading-indicator { text-align: center; padding: 40px; color: #888; font-size: 1.1rem; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .generator-layout-container { grid-template-columns: 1fr; height: auto; overflow: visible; }
+    .sidebar-left { height: auto; max-height: 300px; border-right: none; border-bottom: 1px solid #e0e0e0; }
+    .main-content-area { overflow: visible; }
+    .recipe-columns { grid-template-columns: 1fr; }
+}
+/* Botón Borrar en Sidebar */
+.delete-saved-btn {
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    transition: all 0.2s;
+}
+.delete-saved-btn:hover {
+    color: #e74c3c; /* Rojo */
+    background-color: #ffebee;
+}
+
+/* Estilos específicos para el Modal de Receta */
+.recipe-modal-container {
+    max-width: 800px; /* Más ancho para leer mejor */
+    width: 90%;
+    max-height: 90vh; /* Altura máxima */
+}
+
+.recipe-modal-body {
+    overflow-y: auto; /* Scroll interno */
+    padding: 30px;
+}
+
+.recipe-modal-title {
+    font-size: 1.8rem;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-weight: 800;
+    text-align: center;
+}
