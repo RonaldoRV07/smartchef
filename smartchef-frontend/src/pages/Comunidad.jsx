@@ -7,7 +7,7 @@ import {
 import Header from '../components/Header';
 import '../styles/Comunidad.css';
 
-// --- Importa tus imágenes locales ---
+// ---- Importa tus imágenes locales ----
 import chaufaAmazonico from '../assets/chaufa-amazonico.jpg';
 import guisoLentejas from '../assets/guiso-lentejas.jpg';
 import julianGomez from '../assets/julian-gomez.jpg';
